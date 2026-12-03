@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight, Building2, CheckCircle2, Factory, Leaf, Recycle, Route, Scale, Sprout, Truck, Users, Wallet } from 'lucide-react'
 import Hero from './components/Hero'
 import Navbar from './components/Navbar'
+import Workspace from './components/Workspace'
 
 const platforms = [
   { icon: Users, n: '01', title: 'Customer portal', desc: 'Households, businesses and institutions request pickups, manage premises and follow collection history.' },
@@ -47,6 +48,8 @@ function App() {
       </section>
 
       <section id="partners" className="px-5 py-24 sm:px-8 md:py-32"><div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-2 md:items-center"><div><p className="mb-4 text-[10px] font-bold uppercase tracking-[.28em] text-leaf">05 / Join the network</p><h2 className="font-display text-4xl font-semibold leading-tight tracking-[-.055em] sm:text-5xl">Better outcomes happen when we work together.</h2><p className="mt-6 max-w-lg text-sm leading-7 text-forest/60">Whether you generate waste, collect it, process it, buy recovered materials or support communities, there is a role for you in the circular economy.</p></div><div className="rounded-3xl bg-[#DDEBDD] p-7 sm:p-10"><div className="space-y-4">{[['Households & businesses','Book reliable waste collection'],['Collectors & waste companies','Join the service network'],['Recyclers & buyers','Source verified recovered materials'],['Counties & institutions','Collaborate on measurable programmes']].map(([title,desc]) => <div key={title} className="flex items-center justify-between gap-4 border-b border-forest/10 pb-4"><div><h3 className="text-sm font-bold">{title}</h3><p className="mt-1 text-xs text-forest/55">{desc}</p></div><CheckCircle2 size={18} className="shrink-0 text-leaf"/></div>)}</div><a href="mailto:hello@hottventures.com" className="mt-8 flex items-center justify-between rounded-full bg-forest px-6 py-4 text-sm font-semibold text-white transition hover:bg-leaf hover:text-forest">Start a conversation <ArrowRight size={17}/></a></div></div></section>
+
+      <Workspace />
 
       <footer className="border-t border-forest/10 px-5 py-8 sm:px-8"><div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 text-xs text-forest/50 sm:flex-row"><span className="font-display font-extrabold tracking-tight text-forest">HOTT<span className="text-leaf">.</span> VENTURES</span><span>Waste to worth. Building a circular future.</span><span>© {new Date().getFullYear()} HOTT Ventures</span></div></footer>
     </main>
