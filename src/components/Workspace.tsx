@@ -74,6 +74,7 @@ export default function Workspace() {
   const [formTitle, setFormTitle] = useState('')
   const [formDetail, setFormDetail] = useState('')
   const [formAmount, setFormAmount] = useState('')
+  const [detailItem, setDetailItem] = useState<Item | null>(null)
   const current = copy[role]
   const visible = useMemo(() => entries[role].filter(item => (filter === 'All' || item.status === filter) && (item.title + item.detail + item.id).toLowerCase().includes(query.toLowerCase())), [entries, role, filter, query])
   const statuses = ['All', ...Array.from(new Set(entries[role].map(item => item.status)))]
@@ -83,6 +84,27 @@ export default function Workspace() {
     setFormDetail('')
     setFormAmount('')
     setNotice('')
+  }
+  const advanceRecord = (item: Item) => {
+    const transitions: Record<Role, Record<string, string>> = {
+      customer: { Requested: 'Scheduled', Scheduled: 'Collected', Collected: 'Completed' },
+      collector: { Assigned: 'In progress', 'In progress': 'Completed', Recorded: 'Completed' },
+      facility: { Received: 'Processing', Processing: 'Stored', Stored: 'Dispatched' },
+      marketplace: { Available: 'Reserved', Reserved: 'Sold', 'Offer received': 'Reserved' },
+      admin: { 'Pending review': 'Verified' },
+      county: { Draft: 'Published', 'In progress': 'Completed' }
+    }
+    const nextStatus = transitions[role][item.status]
+    if (!nextStatus) {
+      setNotice(`No further demo transition is configured for ${item.id}.`)
+      return
+    }
+    setEntries(previous => ({
+      ...previous,
+      [role]: previous[role].map(record => record.id === item.id ? { ...record, status: nextStatus } : record)
+    }))
+    setDetailItem({ ...item, status: nextStatus })
+    setNotice(`${item.id} moved to “${nextStatus}” in this browser preview only.`)
   }
   const submitDemoRecord = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -141,11 +163,29 @@ export default function Workspace() {
                     <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end"><button type="button" onClick={() => setDialog('')} className="rounded-full border border-[#102F2B]/15 px-5 py-3 text-[10px] font-bold text-[#102F2B]">Cancel</button><button type="submit" className="rounded-full bg-[#102F2B] px-5 py-3 text-[10px] font-bold text-white hover:bg-[#438C59]">Add demo record</button></div>
                   </form>
                 </div>}
+                {detailItem && <div className="fixed inset-0 z-[210] flex items-center justify-center bg-[#071D1A]/60 p-4" role="dialog" aria-modal="true" aria-labelledby="record-detail-title">
+                  <div className="w-full max-w-lg rounded-3xl bg-white p-6 shadow-2xl sm:p-8">
+                    <div className="mb-6 flex items-start justify-between gap-4">
+                      <div><p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#438C59]">Record details · local demo</p><h4 id="record-detail-title" className="mt-2 font-display text-2xl font-bold text-[#102F2B]">{detailItem.title}</h4><p className="mt-1 text-[10px] text-[#102F2B]/45">{detailItem.id} · {detailItem.date}</p></div>
+                      <button onClick={()=>setDetailItem(null)} aria-label="Close record details" className="rounded-full border border-[#102F2B]/10 p-2"><X size={16}/></button>
+                    </div>
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="rounded-xl bg-[#F2F7F1] p-4"><p className="text-[9px] uppercase tracking-wider text-[#102F2B]/45">Current status</p><p className="mt-2 text-sm font-bold text-[#245B37]">{detailItem.status}</p></div>
+                      <div className="rounded-xl bg-[#F2F7F1] p-4"><p className="text-[9px] uppercase tracking-wider text-[#102F2B]/45">Quantity / value</p><p className="mt-2 text-sm font-bold text-[#102F2B]">{detailItem.amount}</p></div>
+                    </div>
+                    <div className="mt-3 rounded-xl border border-[#102F2B]/10 p-4"><p className="text-[9px] uppercase tracking-wider text-[#102F2B]/45">Location and notes</p><p className="mt-2 text-xs leading-5 text-[#102F2B]">{detailItem.detail}</p></div>
+                    <p className="mt-4 text-[10px] leading-5 text-[#102F2B]/45">This status change is stored only in this page's temporary browser state. No user, customer, collector or facility is notified.</p>
+                    <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
+                      <button onClick={()=>setDetailItem(null)} className="rounded-full border border-[#102F2B]/15 px-5 py-3 text-[10px] font-bold text-[#102F2B]">Close</button>
+                      <button onClick={()=>advanceRecord(detailItem)} className="rounded-full bg-[#102F2B] px-5 py-3 text-[10px] font-bold text-white hover:bg-[#438C59]">Advance workflow <ArrowUpRight size={13} className="ml-1 inline"/></button>
+                    </div>
+                  </div>
+                </div>}
                 {notice && <div className="mb-5 flex items-start justify-between gap-3 rounded-xl border border-[#438C59]/20 bg-[#EAF4E9] px-4 py-3 text-[10px] leading-5 text-[#245B37]" role="status"><span><Check size={13} className="mr-2 inline"/>{notice}</span><button onClick={()=>setNotice('')} aria-label="Dismiss notice"><X size={14}/></button></div>}
 
                 <div className="overflow-hidden rounded-2xl border border-[#102F2B]/[.08] bg-white">
                   <div className="flex flex-col justify-between gap-3 border-b border-[#102F2B]/[.08] p-4 sm:flex-row sm:items-center sm:px-5"><div><h4 className="text-xs font-bold text-[#102F2B]">{role==='customer'?'Recent service requests':role==='collector'?'Assigned collection jobs':role==='facility'?'Recent material batches':role==='marketplace'?'Material listings':role==='admin'?'Organisation review queue':'Programme & reporting activity'}</h4><p className="mt-1 text-[9px] text-[#102F2B]/40">Illustrative records · Not connected to live operations</p></div><div className="flex flex-col gap-2 sm:flex-row"><label className="flex items-center gap-2 rounded-lg border border-[#102F2B]/10 px-3 py-2"><Search size={13} className="text-[#102F2B]/35"/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search records" className="w-full bg-transparent text-[10px] outline-none placeholder:text-[#102F2B]/35 sm:w-32"/></label><label className="flex items-center gap-2 rounded-lg border border-[#102F2B]/10 px-3 py-2"><Filter size={13} className="text-[#102F2B]/35"/><select value={filter} onChange={e=>setFilter(e.target.value)} className="max-w-[145px] bg-transparent text-[10px] outline-none">{statuses.map(s=><option key={s}>{s}</option>)}</select><ChevronDown size={12}/></label></div></div>
-                  <div className="overflow-x-auto"><table className="w-full min-w-[620px] text-left"><thead className="bg-[#F8FAF7] text-[9px] uppercase tracking-wider text-[#102F2B]/40"><tr><th className="px-5 py-3 font-semibold">Reference / item</th><th className="px-4 py-3 font-semibold">Status</th><th className="px-4 py-3 font-semibold">Quantity / value</th><th className="px-4 py-3 font-semibold">Date</th><th className="px-5 py-3 text-right font-semibold">View</th></tr></thead><tbody className="divide-y divide-[#102F2B]/[.06]">{visible.map(item=><tr key={item.id} className="text-[10px] text-[#102F2B]"><td className="px-5 py-4"><p className="font-bold">{item.title}</p><p className="mt-1 text-[9px] text-[#102F2B]/45">{item.id} · {item.detail}</p></td><td className="px-4 py-4"><span className="whitespace-nowrap rounded-full bg-[#EAF4E9] px-2.5 py-1 text-[9px] font-semibold text-[#347447]">{item.status}</span></td><td className="px-4 py-4 font-semibold">{item.amount}</td><td className="px-4 py-4 text-[#102F2B]/50">{item.date}</td><td className="px-5 py-4 text-right"><button onClick={()=>{setNotice(`Record ${item.id} selected. Detailed record views will be connected after backend implementation.`)}} className="rounded-full border border-[#102F2B]/10 px-3 py-1.5 text-[9px] font-bold hover:bg-[#F2F8F0]">Details</button></td></tr>)}{visible.length===0 && <tr><td colSpan={5} className="px-5 py-12 text-center text-[10px] text-[#102F2B]/45">No records match this search. Try another term or status.</td></tr>}</tbody></table></div>
+                  <div className="overflow-x-auto"><table className="w-full min-w-[620px] text-left"><thead className="bg-[#F8FAF7] text-[9px] uppercase tracking-wider text-[#102F2B]/40"><tr><th className="px-5 py-3 font-semibold">Reference / item</th><th className="px-4 py-3 font-semibold">Status</th><th className="px-4 py-3 font-semibold">Quantity / value</th><th className="px-4 py-3 font-semibold">Date</th><th className="px-5 py-3 text-right font-semibold">View</th></tr></thead><tbody className="divide-y divide-[#102F2B]/[.06]">{visible.map(item=><tr key={item.id} className="text-[10px] text-[#102F2B]"><td className="px-5 py-4"><p className="font-bold">{item.title}</p><p className="mt-1 text-[9px] text-[#102F2B]/45">{item.id} · {item.detail}</p></td><td className="px-4 py-4"><span className="whitespace-nowrap rounded-full bg-[#EAF4E9] px-2.5 py-1 text-[9px] font-semibold text-[#347447]">{item.status}</span></td><td className="px-4 py-4 font-semibold">{item.amount}</td><td className="px-4 py-4 text-[#102F2B]/50">{item.date}</td><td className="px-5 py-4 text-right"><button onClick={()=>setDetailItem(item)} className="rounded-full border border-[#102F2B]/10 px-3 py-1.5 text-[9px] font-bold hover:bg-[#F2F8F0]">Details</button></td></tr>)}{visible.length===0 && <tr><td colSpan={5} className="px-5 py-12 text-center text-[10px] text-[#102F2B]/45">No records match this search. Try another term or status.</td></tr>}</tbody></table></div>
                   <div className="flex items-center justify-between border-t border-[#102F2B]/[.08] px-5 py-3 text-[9px] text-[#102F2B]/40"><span>Showing {visible.length} of {entries[role].length} demo records</span><span>Updated for preview</span></div>
                 </div>
                 <p className="mt-4 text-center text-[9px] leading-5 text-[#102F2B]/35">All figures and records shown are sample data for interface review. Authentication, payments, GPS, notifications and live reporting are not connected.</p>
