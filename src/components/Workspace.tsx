@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type FormEvent } from 'react'
 import {
   Activity, ArrowUpRight, BadgeCheck, Bell, Boxes, Building2,
   CalendarDays, Check, ChevronDown, CircleHelp, ClipboardList, Download,
@@ -84,7 +84,7 @@ export default function Workspace() {
     setFormAmount('')
     setNotice('')
   }
-  const submitDemoRecord = (event: React.FormEvent<HTMLFormElement>) => {
+  const submitDemoRecord = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!formTitle.trim()) return
     const prefix: Record<Role, string> = { customer: 'REQ', collector: 'JOB', facility: 'BATCH', marketplace: 'LOT', admin: 'ORG', county: 'RPT' }
