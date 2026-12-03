@@ -32,14 +32,18 @@ npm run build
 - Platform overview for customers, collectors, facilities, marketplace, finance and partners.
 - Collection-to-recovery workflow.
 - Organic value-chain introduction for compost, BSF and azolla.
-- Partner onboarding entry points.
+- Six role-based workspace previews: customer, collector, facility ERP, recycling marketplace, superadmin, and county/partner.
+- Search and status filters for each workspace's sample records.
+- Local demo forms that add sample pickup, job, intake, listing, organisation and reporting records to the current browser session.
+- Automated GitHub Actions type-check and production-build validation.
 
-The current frontend uses static illustrative content. Authentication, live collection tracking, maps, payments, marketplace transactions, dashboards and backend APIs are not yet connected.
+The current frontend uses illustrative data. Demo records reset on refresh. Authentication, live collection tracking, maps, payments, marketplace transactions, notifications and backend APIs are not connected.
 
 ## Product documentation
 - [Product specification](docs/PRODUCT_SPEC.md)
 - [System architecture](docs/ARCHITECTURE.md)
 - [Development roadmap](docs/ROADMAP.md)
+- [Frontend workflow specification](docs/FRONTEND_WORKFLOWS.md)
 
 ## Repository
 HOTT Ventures — Waste System. The product is designed for HOTT Ventures' own waste operations and for approved independent collectors, waste companies, recyclers and buyers to participate through organisation-based accounts and permissions.
