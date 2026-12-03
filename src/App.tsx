@@ -21,7 +21,7 @@ const steps = [
 
 function App() {
   return (
-    <main className="overflow-hidden bg-paper text-forest">
+    <main id="top" className="overflow-hidden bg-paper text-forest">
       <Navbar />
       <Hero />
 
