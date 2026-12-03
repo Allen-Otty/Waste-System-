@@ -1,127 +1,127 @@
 # Development Roadmap — HOTT Ventures Waste System
 
-## Delivery approach
+## Delivery strategy: frontend first, backend last
 
-Build a usable operational product in small releases. Each phase should end with working, tested workflows rather than disconnected screens. Keep a development branch, review changes and preserve existing functionality.
+Build and review the complete user experience with realistic mock data before implementing backend services. This allows the page structure, navigation, responsive behaviour, visual language and role-specific workflows to be agreed before API and database decisions are locked in.
 
-## Phase 0 — Product and technical foundation
+The frontend phase must clearly distinguish interactive prototypes from connected functionality. No mock payment, login, collection or inventory action should be represented as a real transaction.
+
+## Phase 1 — Frontend experience and design system
 
 Deliverables:
-- Confirm HOTT operating model, first service area and pilot facility.
-- Confirm user roles, material categories, units and service rules.
-- Confirm hosting, budget, payment-provider and mapping choices.
-- Create repository conventions, environment setup and CI checks.
-- Establish design system and responsive navigation.
-- Define API standards, audit-event conventions and data ownership.
+- HOTT Ventures visual system: forest green, leaf green, blue accents and warm neutral surfaces.
+- Responsive public website and cinematic editorial hero.
+- Magnetic headline interaction, with reduced-motion and touch-device support.
+- Responsive navigation and mobile drawer.
+- Customer portal UI prototype.
+- Collector / field app UI prototype.
+- Facility ERP UI prototype.
+- Recycling marketplace UI prototype.
+- Super Admin and finance dashboard UI prototype.
+- County, corporate and partner analytics UI prototype.
+- Organic-waste workflow UI prototypes for compost, BSF and azolla.
+- Reusable buttons, forms, tables, cards, status labels, navigation and dashboard components.
+- Consistent loading, empty, error and permission-denied states.
 
 Exit criteria:
-- Approved product specification and architecture.
-- Running development environment.
-- Authentication and organisation model design reviewed.
-- Initial database schema and test strategy agreed.
+- All major workspaces have responsive page layouts.
+- Core navigation and prototype interactions work with mock data.
+- Keyboard focus and reduced-motion behaviour are supported.
+- Mobile layouts are reviewed at narrow viewport widths.
+- User approves the frontend structure before backend implementation begins.
 
-## Phase 1 — Core platform and customer collection
+## Phase 2 — Frontend workflow validation
 
 Deliverables:
-- Registration, login and role-based access.
-- Customer and organisation profiles.
-- Premises and service-zone management.
-- Material catalogue and accepted-material rules.
-- Collection request form and request history.
-- Admin request queue, scheduling and assignment.
-- Basic notifications and audit trail.
+- Click-through collection request and assignment journeys.
+- Collector pickup and facility handover prototype.
+- Facility intake, sorting, inventory and dispatch prototype.
+- Marketplace listing, quotation and order prototype.
+- Finance and reporting prototypes.
+- Mock datasets covering normal, empty, delayed, failed and disputed states.
+- Feedback round and design corrections.
 
 Exit criteria:
-- Customer request can be created, scheduled, assigned and tracked.
-- Permission tests cover each initial role.
-- Admin can filter and export collection requests.
+- End-to-end journeys can be demonstrated without backend services.
+- Role-specific navigation and permissions are clearly represented in the UI.
+- Data fields and state transitions are documented for API design.
 
-## Phase 2 — Collector field operations
+## Phase 3 — Backend foundation
+
+Begin only after the frontend and workflow specification are reviewed.
 
 Deliverables:
-- Collector/team profiles and assignment inbox.
-- Job details, status transitions and route/map view.
-- Pickup weights, material breakdown and evidence capture.
-- Exceptions and partial-collection handling.
-- Offline-tolerant local queue and synchronisation.
-- Facility handover and receipt reference.
+- Django REST Framework project and API conventions.
+- PostgreSQL and PostGIS.
+- Authentication, organisations, memberships, roles and permissions.
+- Material catalogue, units, grades, facilities and service zones.
+- Audit events, file upload strategy and API documentation.
+- Development, staging and production configuration.
 
 Exit criteria:
-- A collector can complete a job on a mobile device.
-- Retry/synchronisation does not duplicate events.
-- Field and facility quantities remain separately recorded.
+- Secure authentication and organisation boundaries pass tests.
+- Core API contracts match the approved frontend data requirements.
+- Database migrations and backup procedures are documented.
 
-## Phase 3 — Facility ERP and traceable inventory
+## Phase 4 — Connect collection and field operations
 
 Deliverables:
-- Facility and storage-location setup.
-- Gate intake and weigh ticket.
-- Inspection, acceptance and rejection.
-- Sorting and material grading.
-- Batch-based inventory and movement ledger.
-- Processing runs, yields, by-products and losses.
-- Dispatch and delivery records.
+- Customer profiles, premises and collection requests.
+- Schedules, assignments and collector teams.
+- Pickup evidence, weights, material breakdown and exception handling.
+- Offline-safe field synchronisation and idempotent event handling.
+- Facility intake and reconciliation.
 
 Exit criteria:
-- A collected load can be received, sorted, stocked and dispatched with traceable records.
-- Inventory cannot be changed without a ledger movement.
-- Weight and stock reconciliation reports are available.
+- A customer request can move through assignment, pickup and facility receipt.
+- Field and facility weights are both retained and reconciled.
+- Permissions and state transitions are tested.
 
-## Phase 4 — Marketplace and finance
+## Phase 5 — Facility ERP, marketplace and finance
 
 Deliverables:
-- Buyer and seller onboarding.
-- Material listings and buyer requirements.
-- Quotations, purchase orders and fulfilment.
-- Invoices and payment status.
-- M-Pesa integration in a test environment, followed by controlled production rollout.
-- Payout, commission, expense and reconciliation workflows.
+- Sorting, grading, batch inventory and immutable stock movement ledger.
+- Processing runs, output yield, losses and dispatch.
+- Buyer/seller onboarding, listings, quotations and purchase orders.
+- Invoices, payment attempts, verified M-Pesa callbacks and reconciliation.
+- Payouts, expenses, commissions and finance reports.
 
 Exit criteria:
-- A buyer order can reserve stock, dispatch material and close with reconciled payment records.
-- Provider callbacks are verified and idempotent.
-- Finance roles and approval limits are tested.
+- A material batch can be traced from intake through processing and dispatch.
+- Stock cannot change without a ledger event.
+- Payment retries and callbacks cannot create duplicate transactions.
 
-## Phase 5 — HOTT organic-waste value chains
+## Phase 6 — Organic value chains and partner analytics
 
 Deliverables:
-- Organic intake and contamination records.
-- Compost batch and production tracking.
-- BSF batch and lifecycle tracking.
-- Azolla production and harvest tracking.
-- Feed-formulation records with appropriate review controls.
-- Finished-product inventory and farm/customer orders.
+- Organic intake and contamination checks.
+- Compost production batches and finished-product stock.
+- BSF lifecycle and harvest records.
+- Azolla production and harvest records.
+- Feed formulation records with appropriate quality review.
+- Farm/customer orders and distribution.
+- County, institutional and corporate reporting with scoped access.
 
 Exit criteria:
-- Inputs, outputs, losses and product stock are traceable by batch.
-- Product quality and safety checks can be recorded.
-- No unverified production or environmental claims are generated.
+- Inputs, outputs, losses and product stock are batch-traceable.
+- Partner reports reconcile to source records.
+- Environmental metrics use documented calculation methods.
 
-## Phase 6 — Analytics, partners and expansion
+## Phase 7 — Pilot, integrations and expansion
 
 Deliverables:
-- Operational and financial dashboards.
-- County and institutional reporting with scoped access.
-- Corporate and programme reports.
-- Improved route optimisation and service-zone planning.
-- WhatsApp/SMS enhancements and partner APIs.
-- Native mobile app assessment and implementation if justified.
+- Pilot in one agreed service area with one operating team and receiving facility.
+- Maps, SMS, email and WhatsApp integrations as approved.
+- Mobile/PWA offline enhancements.
+- Operational monitoring, backups and restore tests.
 - Multi-facility and multi-county configuration.
-
-Exit criteria:
-- Reports reconcile to underlying operational records.
-- Partner access is scoped and audited.
-- Expansion can be configured without duplicating the application.
-
-## First pilot recommendation
-
-Start with one defined service area, a small set of material categories, one operating team and one receiving facility. Pilot the complete chain before expanding user groups or geography.
+- Training materials and operating procedures.
 
 Pilot measurements:
 - Requests created and completed.
 - Pickup punctuality and failed-pickup reasons.
 - Field-to-facility weight variance.
-- Material contamination and rejection rates.
+- Contamination and rejection rates.
 - Sorting yield and inventory accuracy.
 - Cost per collection and cost per kilogram/tonne.
 - Sales realisation by material grade.
@@ -129,20 +129,19 @@ Pilot measurements:
 
 Set numerical targets only after baseline operating data is collected.
 
-## Immediate next implementation tasks
+## Immediate next tasks
 
-1. Agree the pilot service area, first facility and initial material categories.
-2. Scaffold the web frontend and backend in separate, clearly documented application directories.
-3. Implement identity, organisations, roles and permissions.
-4. Implement customer premises and collection request workflow.
-5. Build the admin scheduling and collector assignment flow.
-6. Add field pickup verification and facility intake.
-7. Add automated tests around permissions, state transitions and duplicate submissions.
+1. Complete the public landing page and review the design direction.
+2. Build the role-specific frontend workspaces using mock data.
+3. Validate the key collection, facility and marketplace journeys.
+4. Obtain approval of the frontend and API data requirements.
+5. Start backend implementation only after that approval.
 
 ## Release discipline
 
-- Use feature branches and pull requests.
-- Run formatting, linting, type checks and tests before merge.
-- Review database migrations and backups before production changes.
-- Use staging with test payment credentials.
-- Keep a changelog and update this roadmap when scope or priorities change.
+- Work on the `develop` branch and use feature branches for substantial changes.
+- Run type checks, linting and build validation before merge.
+- Keep mock/demo states visibly distinct from connected production states.
+- Preserve working functionality when extending the frontend.
+- Review migrations, backups and payment callbacks before production changes.
+- Update this roadmap as priorities and scope are approved.
