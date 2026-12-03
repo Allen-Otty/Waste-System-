@@ -13,12 +13,14 @@ Deliverables:
 - Responsive public website and cinematic editorial hero.
 - Magnetic headline interaction, with reduced-motion and touch-device support.
 - Responsive navigation and mobile drawer.
-- Customer portal UI prototype.
-- Collector / field app UI prototype.
-- Facility ERP UI prototype.
-- Recycling marketplace UI prototype.
-- Super Admin and finance dashboard UI prototype.
-- County, corporate and partner analytics UI prototype.
+- [x] Customer portal UI prototype with local sample request creation.
+- [x] Collector / field workspace prototype with local job record creation.
+- [x] Facility ERP prototype with local intake/batch creation.
+- [x] Recycling marketplace prototype with local listing creation.
+- [x] Super Admin prototype with local organisation/review record creation.
+- [x] County and partner prototype with local draft/report creation.
+- [x] Shared search, status filters, responsive role navigation and demo-state messaging.
+- [x] GitHub Actions TypeScript and Vite build check.
 - Organic-waste workflow UI prototypes for compost, BSF and azolla.
 - Reusable buttons, forms, tables, cards, status labels, navigation and dashboard components.
 - Consistent loading, empty, error and permission-denied states.
@@ -33,11 +35,12 @@ Exit criteria:
 ## Phase 2 — Frontend workflow validation
 
 Deliverables:
-- Click-through collection request and assignment journeys.
-- Collector pickup and facility handover prototype.
-- Facility intake, sorting, inventory and dispatch prototype.
-- Marketplace listing, quotation and order prototype.
-- Finance and reporting prototypes.
+- Refine customer pickup request fields, service windows and premises details.
+- Add collector route-stop completion, exception reporting and facility handover interactions.
+- Add facility weigh-in, material grading, stock movement and dispatch interactions.
+- Add marketplace listing detail, offers, reservation and order status journeys.
+- Expand superadmin verification and county reporting detail views.
+- Add finance and reporting prototypes.
 - Mock datasets covering normal, empty, delayed, failed and disputed states.
 - Feedback round and design corrections.
 
@@ -131,11 +134,12 @@ Set numerical targets only after baseline operating data is collected.
 
 ## Immediate next tasks
 
-1. Complete the public landing page and review the design direction.
-2. Build the role-specific frontend workspaces using mock data.
-3. Validate the key collection, facility and marketplace journeys.
-4. Obtain approval of the frontend and API data requirements.
-5. Start backend implementation only after that approval.
+1. Review the public landing page and six role-based workspace previews.
+2. Refine each role's detailed workflows and edge states using mock data.
+3. Validate the customer-to-collector-to-facility journey and the marketplace order journey.
+4. Review [the frontend workflow specification](FRONTEND_WORKFLOWS.md) and confirm the required fields and state transitions.
+5. Obtain explicit approval of the frontend and API data requirements.
+6. Start backend implementation only after that approval.
 
 ## Release discipline
 
