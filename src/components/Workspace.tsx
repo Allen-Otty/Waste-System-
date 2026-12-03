@@ -74,6 +74,8 @@ export default function Workspace() {
   const [formTitle, setFormTitle] = useState('')
   const [formDetail, setFormDetail] = useState('')
   const [formAmount, setFormAmount] = useState('')
+  const [grossWeight, setGrossWeight] = useState('')
+  const [tareWeight, setTareWeight] = useState('')
   const [detailItem, setDetailItem] = useState<Item | null>(null)
   const current = copy[role]
   const visible = useMemo(() => entries[role].filter(item => (filter === 'All' || item.status === filter) && (item.title + item.detail + item.id).toLowerCase().includes(query.toLowerCase())), [entries, role, filter, query])
@@ -83,6 +85,8 @@ export default function Workspace() {
     setFormTitle('')
     setFormDetail('')
     setFormAmount('')
+    setGrossWeight('')
+    setTareWeight('')
     setNotice('')
   }
   const advanceRecord = (item: Item) => {
@@ -109,13 +113,20 @@ export default function Workspace() {
   const submitDemoRecord = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!formTitle.trim()) return
+    const gross = Number(grossWeight)
+    const tare = Number(tareWeight)
+    if (role === 'facility' && grossWeight && tareWeight && (gross <= 0 || tare < 0 || tare >= gross)) {
+      setNotice('Check the scale readings: gross must be greater than zero and tare must be lower than gross.')
+      return
+    }
+    const calculatedNet = grossWeight && tareWeight ? `${(gross - tare).toFixed(1)} kg net` : ''
     const prefix: Record<Role, string> = { customer: 'REQ', collector: 'JOB', facility: 'BATCH', marketplace: 'LOT', admin: 'ORG', county: 'RPT' }
     const next: Item = {
       id: `${prefix[role]}-DEMO-${Date.now().toString().slice(-5)}`,
       title: formTitle.trim(),
       detail: formDetail.trim() || 'Created in local preview',
       status: role === 'customer' ? 'Requested' : role === 'collector' ? 'Recorded' : role === 'facility' ? 'Received' : role === 'marketplace' ? 'Available' : role === 'admin' ? 'Pending review' : 'Draft',
-      amount: formAmount.trim() || '—',
+      amount: formAmount.trim() || calculatedNet || '—',
       date: 'Just now · demo'
     }
     setEntries(previous => ({ ...previous, [role]: [next, ...previous[role]] }))
@@ -159,6 +170,14 @@ export default function Workspace() {
                     <div className="mb-6 flex items-start justify-between gap-4"><div><p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#438C59]">Local preview action</p><h4 id="workspace-dialog-title" className="mt-2 font-display text-2xl font-bold text-[#102F2B]">{dialog}</h4><p className="mt-2 text-xs leading-5 text-[#102F2B]/55">Create a sample record to test the workflow. Nothing is sent to a server.</p></div><button type="button" onClick={() => setDialog('')} aria-label="Close form" className="rounded-full border border-[#102F2B]/10 p-2"><X size={16}/></button></div>
                     <label className="mb-4 block text-[10px] font-semibold text-[#102F2B]">Name / item title<input required value={formTitle} onChange={event => setFormTitle(event.target.value)} placeholder={role === 'customer' ? 'e.g. Household waste pickup' : role === 'facility' ? 'e.g. PET bottle intake' : 'Enter a title'} className="mt-2 w-full rounded-xl border border-[#102F2B]/15 px-4 py-3 text-xs outline-none focus:border-[#438C59]"/></label>
                     <label className="mb-4 block text-[10px] font-semibold text-[#102F2B]">Location / notes<input value={formDetail} onChange={event => setFormDetail(event.target.value)} placeholder="Area, material type, route or notes" className="mt-2 w-full rounded-xl border border-[#102F2B]/15 px-4 py-3 text-xs outline-none focus:border-[#438C59]"/></label>
+                    {role === 'facility' && <div className="mb-4 rounded-2xl border border-[#438C59]/20 bg-[#F2F7F1] p-4">
+                      <p className="mb-3 text-[10px] font-bold text-[#102F2B]">Scale readings · optional</p>
+                      <div className="grid grid-cols-2 gap-3">
+                        <label className="text-[9px] font-semibold text-[#102F2B]/70">Gross weight (kg)<input type="number" min="0" step="0.1" value={grossWeight} onChange={event=>setGrossWeight(event.target.value)} placeholder="e.g. 145.0" className="mt-2 w-full rounded-lg border border-[#102F2B]/15 bg-white px-3 py-2.5 text-xs outline-none focus:border-[#438C59]"/></label>
+                        <label className="text-[9px] font-semibold text-[#102F2B]/70">Tare weight (kg)<input type="number" min="0" step="0.1" value={tareWeight} onChange={event=>setTareWeight(event.target.value)} placeholder="e.g. 25.0" className="mt-2 w-full rounded-lg border border-[#102F2B]/15 bg-white px-3 py-2.5 text-xs outline-none focus:border-[#438C59]"/></label>
+                      </div>
+                      <p className="mt-3 text-[10px] font-semibold text-[#245B37]">Net weight: {grossWeight && tareWeight && Number(grossWeight) > Number(tareWeight) ? `${(Number(grossWeight)-Number(tareWeight)).toFixed(1)} kg` : 'Enter valid gross and tare readings'}</p>
+                    </div>}
                     <label className="mb-6 block text-[10px] font-semibold text-[#102F2B]">Quantity / reference (optional)<input value={formAmount} onChange={event => setFormAmount(event.target.value)} placeholder="e.g. 4 bags, 120 kg" className="mt-2 w-full rounded-xl border border-[#102F2B]/15 px-4 py-3 text-xs outline-none focus:border-[#438C59]"/></label>
                     <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end"><button type="button" onClick={() => setDialog('')} className="rounded-full border border-[#102F2B]/15 px-5 py-3 text-[10px] font-bold text-[#102F2B]">Cancel</button><button type="submit" className="rounded-full bg-[#102F2B] px-5 py-3 text-[10px] font-bold text-white hover:bg-[#438C59]">Add demo record</button></div>
                   </form>
