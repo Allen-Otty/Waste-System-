@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import {
-  Activity, ArrowDownRight, ArrowUpRight, BadgeCheck, Bell, Boxes, Building2,
+  Activity, ArrowUpRight, BadgeCheck, Bell, Boxes, Building2,
   CalendarDays, Check, ChevronDown, CircleHelp, ClipboardList, Download,
   Factory, Filter, Leaf, MapPin, Package, Recycle, Search, Settings, ShieldCheck,
   Truck, Users, Wallet, Weight, Menu, X
@@ -60,8 +60,7 @@ const copy: Record<Role, { eyebrow: string; title: string; subtitle: string; met
   county: { eyebrow: 'COUNTY & PARTNER INTELLIGENCE', title: 'Measure service and impact.', subtitle: 'Follow coverage, programme activity and material recovery indicators.', metrics: [['Service areas', '4', 'Demo coverage', 'map'], ['Active programmes', '3', 'Pilot initiatives', 'leaf'], ['Recovery recorded', '2.4 t', 'Demo reporting period', 'weight'], ['Reports to review', '2', 'Draft reports', 'jobs']], actions: ['Explore coverage', 'Review programmes', 'Generate impact report'] }
 }
 
-const metricIcons = [CalendarDays, ClipboardList, Weight, Wallet]
-const iconFor = (key: string) => ({ calendar: CalendarDays, check: BadgeCheck, weight: Weight, wallet: Wallet, jobs: ClipboardList, activity: Activity, boxes: Boxes, truck: Truck, users: Users, building: Building2, shield: ShieldCheck, map: MapPin, leaf: Leaf }[key] || Package)
+const metricIconMap: Record<string, typeof CalendarDays> = { calendar: CalendarDays, check: BadgeCheck, weight: Weight, wallet: Wallet, jobs: ClipboardList, activity: Activity, boxes: Boxes, truck: Truck, users: Users, building: Building2, shield: ShieldCheck, map: MapPin, leaf: Leaf }\nconst iconFor = (key: string) => metricIconMap[key] || Package
 
 export default function Workspace() {
   const [role, setRole] = useState<Role>('customer')
