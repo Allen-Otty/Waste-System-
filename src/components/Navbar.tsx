@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { ArrowUpRight, Menu, X, Recycle } from 'lucide-react'
 
 const links = [
-  ['Platform', '#platform'],\n  ['Workspaces', '#workspaces'],
+  ['Platform', '#platform'],
+  ['Workspaces', '#workspaces'],
   ['How it works', '#how-it-works'],
   ['Value chains', '#value-chains'],
   ['Partners', '#partners'],
