@@ -1,5 +1,19 @@
 # Development Roadmap — HOTT Ventures Waste System
 
+## Research-aligned pilot priority (15 December 2026)
+
+The M-taka Western Kenya and Vihiga insight reports inform the proposed pilot. Report findings are survey evidence, not verified HOTT operating data. Vihiga's priority is community-led micro-collection and decentralised composting, using existing groups rather than assuming smartphone adoption or a central facility. Kisumu, Kakamega, Homa Bay and Migori should have configurable operating models.
+
+- [x] Prototype county selection, aggregate community group membership, women in paid roles, PPE coverage, organic intake and simulated compost stages.
+- [ ] Review prototype with community leaders, waste pickers and farmers; define assisted registration, transparent prices, safeguarding, grievance handling and household sorting guidance.
+- [ ] Move community groups, micro-collection, livelihood support, and compost into the first operational pilot alongside identity and collection. Do not wait for the full marketplace or central facility ERP.
+- [ ] Add offline-safe assisted field entry, SMS/USSD/WhatsApp provider feasibility, verified weights, payouts, consent, duplicate protection and scoped county reporting. Channel options in the demo do not send messages.
+- [ ] Confirm suitable sites, operators, collection costs, product safety and quality review, and farmer demand before handling real waste. Ellfarm is a potential partner only; no partnership is assumed.
+- [ ] Baseline and track paid participation, picker income, PPE coverage, household sorting/compost adoption, accepted organics, contamination and timely payments. Separate outputs from outcomes; do not extrapolate survey percentages into HOTT impact claims.
+- [ ] Later: marketplace, EPR evidence and reporting requirements, financing partnerships, BSF and azolla, subject to validation and approvals.
+
+The frontend-first review gate remains. Do not represent browser-only demo records as operational or enable live payments or production changes without separate review.
+
 ## Delivery strategy: frontend first, backend last
 
 Build and review the complete user experience with realistic mock data before implementing backend services. This allows the page structure, navigation, responsive behaviour, visual language and role-specific workflows to be agreed before API and database decisions are locked in.
